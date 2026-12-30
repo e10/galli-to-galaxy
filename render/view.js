@@ -92,7 +92,7 @@ export class View {
     this.scene.fog = new THREE.Fog(0, 1, 2)   // only its colour is used; materials.js shapes the haze
     this.pmrem = new THREE.PMREMGenerator(r)
     this.level = -1; this.frames = 0; this.slow = 0; this.last = 0
-    this.auto = true
+    this.auto = true; this.dialAt = [20, 20, 180, 90]
     this.setQuality(2)
     this.mood(0)
   }
@@ -162,23 +162,24 @@ export class View {
     shared.uAir.value.x = air; this.sky.visible = true; this.dyn.show(true)
     this.half = half
   }
-  /** The round map under the HUD's rim and pins: 180 points wide, 20 from the corner. */
+  /** The round map under the HUD's rim and pins. `dialAt` is where the HUD put it: left, bottom, size and radius in HUD points. */
   round(x, z, yaw) {
     const r = this.r
     if (!this.dial) {
-      const m = new THREE.ShaderMaterial({ transparent: true, depthTest: false, toneMapped: false, uniforms: { t: { value: null }, me: { value: new THREE.Vector3() }, half: { value: 1 } },
+      const m = new THREE.ShaderMaterial({ transparent: true, depthTest: false, toneMapped: false, uniforms: { t: { value: null }, me: { value: new THREE.Vector3() }, half: { value: 1 }, rad: { value: 90 } },
         vertexShader: 'varying vec2 p; void main(){ p = position.xy; gl_Position = vec4(position.xy, 0., 1.); }',
-        fragmentShader: `varying vec2 p; uniform sampler2D t; uniform vec3 me; uniform float half1;
-          void main(){ float l = length(p); if (l > 1.) discard; vec2 q = p*90./${ROUND_SCALE}; float c = cos(me.z), s = sin(me.z);
+        fragmentShader: `varying vec2 p; uniform sampler2D t; uniform vec3 me; uniform float half1, rad;
+          void main(){ float l = length(p); if (l > 1.) discard; vec2 q = p*rad/${ROUND_SCALE}; float c = cos(me.z), s = sin(me.z);
             vec2 w = me.xy + q.x*vec2(c,-s) + q.y*vec2(-s,-c); vec2 u = vec2(w.x, -w.y)/(2.*half1)+.5; vec3 a = texture2D(t, u).rgb*.95; if (max(abs(w.x),abs(w.y)) > half1) a = vec3(.03,.05,.05);
             a = a/(a+.55)*1.25; a = pow(a, vec3(1./2.2)); a = mix(vec3(dot(a,vec3(.3,.6,.1))), a, .8)*mix(1.,.72,smoothstep(.7,1.,l)); gl_FragColor = vec4(a, smoothstep(1.,.975,l)); }` })
       m.uniforms.half1 = m.uniforms.half
       this.dial = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); this.dial.frustumCulled = false
       this.dialScene = new THREE.Scene(); this.dialScene.add(this.dial)
     }
-    const u = this.dial.material.uniforms
+    const u = this.dial.material.uniforms, [left, low, size, rad] = this.dialAt
+    u.rad.value = rad
     u.t.value = this.photo.texture; u.me.value.set(x, z, yaw); u.half.value = this.half
-    r.setRenderTarget(null); r.setViewport(20, 20, 180, 180); r.autoClear = false
+    r.setRenderTarget(null); r.setViewport(left, low, size, size); r.autoClear = false
     r.render(this.dialScene, this.cam)
     r.autoClear = true; r.setViewport(0, 0, this.w, this.h)
   }

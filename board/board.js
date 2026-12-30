@@ -153,7 +153,7 @@ export class Board {
   }
   title(b) {
     const [p, q] = b.sides
-    return `<div class="plate"><small>${esc(b.grade)} cricket, ${b.overs} overs a side</small><div class="versus"><b class="a">${esc(p.name)}</b><em>v</em><b class="b">${esc(q.name)}</b></div><span>${esc(b.sides[b.bat].name)} bat first${p.name === b.ground ? '' : ` at ${esc(b.ground)}`}</span></div>`
+    return `<div class="plate"><small>${esc(b.grade)} cricket, ${b.overs} overs a side</small><div class="versus"><b class="a">${esc(p.name)}</b><em>v</em><b class="b">${esc(q.name)}</b></div><span>${esc(b.sides[b.innings ? 1 - b.bat : b.bat].name)} bat first${p.name === b.ground ? '' : ` at ${esc(b.ground)}`}</span></div>`
   }
   batter(b, { i }) {
     const q = b.sides[b.bat].squad[i], t = b.bat ? 'b' : 'a'

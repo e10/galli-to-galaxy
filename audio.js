@@ -1,13 +1,15 @@
 // Every sound is synthesised. The context starts on the first key or click, as browsers require.
 export class Sound {
   constructor() {
-    const go = () => { this.start(); removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true) }
-    addEventListener('pointerdown', go, true); addEventListener('keydown', go, true)
-    addEventListener('keydown', e => {
-      if (e.code !== 'KeyV' || e.repeat || e.metaKey || e.ctrlKey) return
-      this.muted = !this.muted
-      if (this.c) this.out.gain.value = this.muted ? 0 : .5
-    })
+    const go = () => { this.start(); for (const k of wake) removeEventListener(k, go, true) }
+    // Phones only allow sound to start as a finger lifts.
+    const wake = ['pointerup', 'touchend', 'keydown']
+    for (const k of wake) addEventListener(k, go, true)
+  }
+  mute(off) {
+    if (off === this.muted) return
+    this.muted = off
+    if (this.c) this.out.gain.value = off ? 0 : .5
   }
   start() {
     const c = this.c = new AudioContext(), out = this.out = c.createGain()

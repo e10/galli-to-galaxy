@@ -1,0 +1,48 @@
+/* On-screen controls and the smaller layout for phones and tablets. `touch.js` sets the classes. */
+html { touch-action: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none }
+html.touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+/* Menus and scoreboard are laid out on a larger page, then drawn smaller. */
+html.touch :is(#surface, #board) { inset: 0 auto auto 0; width: var(--w); height: var(--h); transform: scale(var(--zoom)); transform-origin: 0 0 }
+
+#touch { position: fixed; inset: 0; pointer-events: none; font: 600 16px/1 "Avenir Next", "Segoe UI", system-ui, sans-serif; --low: 18px }
+html:not(.touch) #touch, #touch [hidden] { display: none !important }
+#touch :is(.zone, button) { pointer-events: auto }
+#touch .zone { position: absolute; left: 0; bottom: 0; width: max(190px, 27%); height: 56% }
+#touch .base { position: absolute; left: 50%; top: 50%; width: 116px; height: 116px; margin: -58px; border-radius: 50%; background: #0e172866; box-shadow: inset 0 0 0 2px #f8eeda59 }
+#touch .knob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px; border-radius: 50%; background: #f8eedacc }
+#touch button { position: absolute; padding: 0; border: 0; font: inherit; color: #f8eeda; background: #0e1728b3; box-shadow: inset 0 0 0 2px #f8eeda59 }
+#touch .round { width: 74px; height: 74px; border-radius: 50% }
+#touch .round.on { background: #f8eeda; color: #0e1728 }
+#touch .a { right: 20px; bottom: var(--low) } #touch .b { right: 108px; bottom: var(--low) }
+#touch .c { right: 20px; bottom: calc(var(--low) + 88px) } #touch .d { right: 108px; bottom: calc(var(--low) + 88px) }
+#touch .main { width: 92px; height: 92px; font-size: 18px; font-weight: 700; background: #ffb52e; color: #1c1405; box-shadow: none }
+#touch .pick { position: absolute; left: 16px; bottom: var(--low); display: flex; gap: 2px }
+#touch .pick button { position: static; min-width: 70px; height: 48px; padding: 0 12px; box-shadow: none; font-size: 15px }
+#touch .pick button:first-child { border-radius: 12px 0 0 12px } #touch .pick button:last-child { border-radius: 0 12px 12px 0 }
+#touch .pick [aria-pressed=true] { background: #f8eeda; color: #0e1728 }
+/* Clear of the television strap. */
+html:has(#board.tv) #touch { --low: calc(108px * var(--zoom, 1)) }
+
+#touch .turn { display: none; position: absolute; inset: 0; z-index: 2; place-content: center; justify-items: center; gap: 18px; padding: 24px; background: #0b1220f2; color: #f8eeda; font-size: 21px; line-height: 1.3; text-align: center; pointer-events: auto }
+#touch .turn svg { width: 120px; fill: none; stroke: #ffb52e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round } #touch .turn p { margin: 0 }
+html.turned #touch .turn { display: grid }
+
+/* Scoreboard on a touch screen: only what you need while the ball is in play. */
+html.touch #board [data-k=caption] { top: 16px; bottom: auto; max-width: 440px }
+/* The hanging board takes the left corner and Leave the right one, so the caption sits between them. */
+html.touch #board.board [data-k=caption] { left: 370px; right: 205px; width: fit-content; margin-inline: auto; transform: none }
+/* Name plates stay above the buttons. */
+html.touch #board.board [data-k=lower] { bottom: 96px }
+html.touch #board.board.bowling [data-k=lower] { bottom: 140px }
+html.touch #board.tv:not(.bat) [data-k=lower] { bottom: 184px }
+html.touch #board .sheet { pointer-events: auto; overflow: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch }
+html.small #board.bat [data-k=card], html.small #board.bowling [data-k=card] { display: none }
+html.small #board [data-k=card] { top: 84px; width: 300px }
+html.small #board [data-k=caption] p:first-child:not(:last-child) { font-size: 15px }
+html.small #board.board [data-k=score] { left: 14px; top: 14px; zoom: .76 }
+html.small #board.board [data-k=caption] { left: 285px }
+html.small #board.board [data-k=card] { display: none }
+html.small #board.board.board [data-k=lower] { left: auto; right: 14px; top: 84px; bottom: auto; zoom: .8 }
+html.small #board [data-k=result] { padding: 10px 16px 76px }
+html.small #board .sheet { padding: 14px 22px 12px } html.small #board .sheet h2 { font-size: 26px; margin-bottom: 8px !important }
+html.small #board .sheet ul { margin-top: 8px !important } html.small #board .pay { margin-top: 6px !important }

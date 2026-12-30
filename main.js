@@ -2,6 +2,7 @@
 // Three.js view. All rules live in Blood; this file only carries input, frames, sound and saves.
 import { View } from './render/view.js'
 import { Input } from './input.js'
+import { Touch } from './touch/touch.js'
 import { Sound } from './audio.js'
 import { WORDS } from './render/instances.js'
 import { Board } from './board/board.js'
@@ -57,29 +58,42 @@ function restore() {
 }
 function save() { localStorage.setItem(SAVE, career()) }
 
+// Lets the loading screen show each step before the next one keeps the browser busy.
+const seen = () => new Promise(go => requestAnimationFrame(() => setTimeout(go)))
+loading.step('Setting up the pitch')
+await seen()
 const view = new View(document.getElementById('world'))
 const input = new Input(document.getElementById('surface'))
+const touch = new Touch(document.getElementById('touch'), input)
 const sound = new Sound()
 const board = new Board(document.getElementById('board'))
 const sheet = since => new TextDecoder().decode(buf.board.read((h, p, n) => link.e.game_board(h, since, p, n), Uint8Array, 8192).slice())
 await import('./vendor/blood-ui/host.js')
+while (!link.handle) await seen()
+loading.step('Building the streets', .82)
+await seen()
 
-let last = performance.now(), rev = -1, realm = -1, saves = -1, gfx = -1
+let last = performance.now(), rev = -1, realm = -1, saves = -1, gfx = -1, drawn = 0
 function frame(now) {
   requestAnimationFrame(frame)
   const { e, handle } = link
-  if (!e || !handle) return
-  const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now
-  const i = input.take()
-  e.game_tick(handle, dt, i.keys, i.dx, i.dy, i.mx, i.my, innerWidth, innerHeight)
+  const zoom = touch.fit(), i = input.take()
+  // The game waits while a phone is held upright.
+  const dt = touch.turned ? 0 : Math.min(.05, Math.max(0, (now - last) / 1000)); last = now
+  e.game_tick(handle, dt, i.keys, i.dx, i.dy, i.mx, i.my, i.ax, i.ay, innerWidth / zoom, innerHeight / zoom)
   const f = buf.frame.read(e.game_frame, Float32Array, 40).slice()
   if (f.length < 26) return
-  if (f[20] !== gfx) { gfx = f[20]; view.auto = gfx === 0; view.setQuality(gfx === 0 ? 2 : gfx - 1) }
+  if (f[20] !== gfx) { gfx = f[20]; view.auto = gfx === 0; view.setQuality(gfx === 0 ? (input.touch ? 1 : 2) : gfx - 1) }
   if (f[13] !== realm) { realm = f[13]; view.mood(realm) }
   if (f[14] !== rev) { rev = f[14]; view.setStatic(buf.stat.read(e.game_static, Float32Array, WORDS * 12000).slice()) }
   view.draw(f, buf.inst.read(e.game_instances, Float32Array, WORDS * 2000), now)
+  // The first picture prepares every material, so wait for a few more before showing the game.
+  if (drawn < 4 && ++drawn === 1) loading.step('Turning on the lights', .94); else if (drawn === 4) { drawn = 5; loading.done() }
   board.update(now, sheet)
   input.mode(f[15])
+  touch.show(f[26], f[27])
+  view.dialAt = input.touch ? [20 * zoom, innerHeight - 152 * zoom, 132 * zoom, 66] : [20, 20, 180, 90]
+  sound.mute(f[28] > 0)
   sound.update(f[16], f[17], f[18], realm)
   for (const c of buf.cues.read(e.game_cues, Uint32Array, 32)) sound.cue(c)
   if (f[19] !== saves) { if (saves >= 0) save(); saves = f[19] }
@@ -87,4 +101,4 @@ function frame(now) {
 requestAnimationFrame(frame)
 // Leaving mid-play must not lose the last few seconds.
 addEventListener('pagehide', () => { if (link.handle && saves > 0) save() })
-Object.assign(window, { game: { link, view, buf, board } })
+Object.assign(window, { game: { link, view, buf, board, input, touch } })
