@@ -1,0 +1,138 @@
+/* Match graphics. Each level of cricket sets its own tokens; layout is shared by the two families:
+   `.board` hangs in a corner, `.tv` is a strap along the bottom with cards above it. */
+:where(#board) { --a: #1fb5a6; --b: #b377e0; --hot: #ff5a4a; --bg: #0a1036; --ink: #fff; --dim: #b8c1dc; --rule: #ffffff2b; --go: #ffb52e; --go-ink: #1a1204; --r: 0px; --skew: 0deg;
+  --face: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; --num: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif; }
+#board {
+  position: fixed; inset: 0; pointer-events: none; overflow: hidden; color: var(--ink); font: 500 16px/1.25 var(--face); font-variant-numeric: tabular-nums }
+#board:not(.on), #board > div:empty { display: none }
+#board > div { position: absolute }
+#board :is(h2, h3, h4, p, dl, dd, ul) { margin: 0; padding: 0 }
+#board :is(i, em, u, s) { font-style: normal; text-decoration: none }
+#board .dim { color: var(--dim) }
+
+/* Places */
+[data-k=score] { left: 20px; top: 20px; z-index: 2 }
+[data-k=caption] { left: 50%; top: 20px; transform: translateX(-50%); text-align: center; width: max-content; max-width: min(460px, calc(100vw - 40px)); padding: 8px 20px 9px; background: color-mix(in srgb, var(--bg) 84%, transparent); border-radius: var(--r); font-size: 17px }
+[data-k=caption] p { font-weight: 600 } [data-k=caption] .do { color: var(--go); font-size: 16px } [data-k=caption] .do:empty { display: none }
+[data-k=note] { left: 50%; top: 60%; transform: translateX(-50%); display: flex; gap: 14px; align-items: baseline; white-space: nowrap; font-size: 28px; text-shadow: 0 1px 8px #000a }
+[data-k=note] i { color: var(--go); font: 700 34px var(--num) }
+[data-k=event] { inset: 0; display: grid; place-items: center; padding-bottom: 22vh; font-family: var(--num) }
+/* On television the moment sits just above the strap, clear of a ball in the air. */
+.tv [data-k=event] { place-items: end center; padding-bottom: 122px }
+/* The release bar sits just above the strap while you bowl. */
+.tv.bowling [data-k=event] { padding-bottom: 168px }
+[data-k=card] { right: 20px; top: 128px; width: 328px; padding: 14px 16px 12px; background: color-mix(in srgb, var(--bg) 92%, transparent); border-radius: var(--r); animation: in-right .38s cubic-bezier(.2,.9,.25,1); transition: opacity .18s }
+[data-k=lower] { left: 20px; bottom: 20px; transition: opacity .18s }
+[data-k=foe] { left: 20px; top: 20px; width: 300px; padding: 10px 14px; background: color-mix(in srgb, var(--bg) 80%, transparent); border-radius: var(--r) }
+.tv [data-k=score] { left: 50%; top: auto; bottom: 18px; transform: translateX(-50%); width: min(1240px, calc(100vw - 36px)) }
+.tv [data-k=lower] { bottom: 112px }
+/* While the player bats, the low half of the picture belongs to the ball. */
+.tv.bat [data-k=lower] { bottom: auto; top: 84px } :is(.orbital, .cosmic).bat [data-k=lower] { top: 176px }
+.board.bat [data-k=lower] { bottom: 20px }
+@media (max-width: 1100px) { [data-k=caption] { top: auto; bottom: 20px } .tv [data-k=caption] { bottom: 106px } .tv [data-k=lower] { bottom: 184px } }
+#board.busy :is([data-k=card], [data-k=lower]) { opacity: 0 }
+#board.tv.moment:not(.bat) [data-k=lower] { opacity: 0 }
+#board.panel > :not([data-k=score]) { display: none }
+
+/* Cards and charts */
+#board h4 { font-size: 20px; font-weight: 700; line-height: 1.15 }
+[data-k=card] > p { color: var(--dim); margin-top: 1px }
+#board svg { display: block; width: 100%; margin-top: 8px; font: 500 12.5px var(--face); overflow: visible }
+#board svg text.dim { fill: var(--dim) } #board svg text.ink { fill: var(--ink); font-weight: 700; font-size: 14px }
+.rule { stroke: var(--rule); stroke-width: 1 }
+.line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round } .line.a { stroke: var(--a) } .line.b { stroke: var(--b) }
+.bar.a { fill: var(--a) } .bar.b { fill: var(--b) }
+.wicket { fill: var(--hot); stroke: var(--bg); stroke-width: 1.6 }
+.field { fill: color-mix(in srgb, var(--ink) 8%, transparent); stroke: var(--rule); stroke-width: 1.5 } .ring { fill: none; stroke: var(--rule); stroke-dasharray: 3 4 }
+.strip { fill: #cdb286; opacity: .85 } .zone { fill: #fff; opacity: .28 } .stump { stroke: var(--ink); stroke-width: 2.4 }
+.shot { stroke: var(--dim); stroke-width: 1.4; opacity: .75 } .shot.four { stroke: var(--ink); stroke-width: 2.4; opacity: 1 } .shot.six { stroke: var(--go); stroke-width: 3; opacity: 1 }
+.ball { fill: #35508c; stroke: #fff; stroke-width: 1.4 } .ball.dot { fill: #fff; stroke: #2a3352 } .ball.w { fill: var(--hot) }
+.key { display: flex; gap: 16px; color: var(--dim); font-size: 14px; margin-top: 4px } .key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--a) } .key .b::before { background: var(--b) } .key .hot::before { background: var(--hot); border-radius: 50% }
+.sum { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 6px } .sum b { font: 700 58px/1 var(--num); color: var(--go) }
+#board dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px } #board dd { font-weight: 700 }
+.odds { display: flex; gap: 2px; margin-top: 10px } .odds div { padding: 6px 10px; color: #08101c; font-weight: 600; transition: flex .6s } .odds .a { background: var(--a) } .odds .b { background: var(--b); text-align: right } .odds b { display: block; font: 700 38px/1 var(--num) }
+.half { display: grid; grid-template-columns: 1fr; margin-top: 8px; position: relative } .half span { grid-column: 1 } .half i { height: 10px; border-radius: 0 4px 4px 0; background: var(--a); min-width: 3px } .half i.b { background: var(--b) } .half b { position: absolute; right: 0; bottom: -6px; font: 700 28px/1 var(--num) }
+
+/* Balls of the over */
+.over { display: flex; gap: 4px } .over span { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--ink) 18%, transparent); font-weight: 700; font-size: 14px; line-height: 1 }
+.over .to { background: none; box-shadow: inset 0 0 0 1.5px var(--rule) } .over .w { background: var(--hot); color: #fff } .over .four { background: var(--ink); color: var(--bg) } .over .six { background: var(--go); color: var(--go-ink) }
+
+/* Lower thirds */
+.plate { background: var(--bg); padding: 12px 26px 13px 20px; min-width: 330px; max-width: calc(100vw - 40px); border-left: 8px solid var(--go); animation: wipe .45s cubic-bezier(.2,.9,.25,1) } .plate.a { border-color: var(--a) } .plate.b { border-color: var(--b) }
+.plate small { display: block; font-size: 16px; color: var(--dim) } .plate > b { display: flex; gap: 22px; justify-content: space-between; align-items: baseline; font-size: 34px; line-height: 1.1 } .plate u { font: 700 48px/1 var(--num); color: var(--go) } .plate span { color: var(--ink) }
+.versus { display: flex; gap: 14px; align-items: baseline; font-size: 34px; line-height: 1.2 } .versus em { color: var(--dim); font-size: 20px } .versus b { box-shadow: inset 0 -5px var(--a) } .versus b.b { box-shadow: inset 0 -5px var(--b) }
+
+/* Big moments */
+[data-k=event] div { display: flex; align-items: center; gap: 18px; font-weight: 700; line-height: .84; text-shadow: 0 6px 30px #0007 }
+.tv [data-k=event] b { font-size: clamp(60px, 8vw, 112px) } .board [data-k=event] b { font-size: clamp(70px, 13vw, 170px) } [data-k=event] b { animation: slam .4s cubic-bezier(.2,1.5,.4,1) } [data-k=event] u { display: none }
+[data-k=event] .out b { color: var(--hot) } [data-k=event] .hit b { color: var(--go) } #board [data-k=event] .minor b { font-size: 60px }
+
+/* TV strap */
+.strap { display: grid; grid-template-columns: auto auto minmax(150px, 1fr) minmax(210px, 1.15fr) minmax(170px, 1fr); height: 74px; background: var(--bg); box-shadow: 0 8px 28px #0006 }
+.strap > div { display: flex; flex-direction: column; justify-content: center; padding: 0 16px; min-width: 0 }
+.team { color: #08101c; background: var(--a) } .team.b { background: var(--b) } .team b { font: 700 38px/.95 var(--num) } .team i { font-size: 14px; font-weight: 600 }
+.strap .total { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 10px; align-content: center; background: var(--ink); color: var(--bg); padding-top: 12px } .total b { font: 700 56px/1 var(--num) } .total b s { opacity: .45; padding: 0 2px } .total small { font: 700 25px var(--num) } .total small s { opacity: .55 }
+.man { display: flex; align-items: baseline; gap: 9px; line-height: 1.35; min-width: 0 } .man span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; color: var(--dim) } .man b { font: 700 24px/1 var(--num) } .man small { color: var(--dim); min-width: 20px; font-size: 15px } .man.on span { color: var(--ink); font-weight: 700 } .man.on span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 7px 2px 0; border-radius: 50%; background: var(--go) }
+.strap .bowl { border-left: 1px solid var(--rule); gap: 2px } .strap .bowl .man span { color: var(--ink) }
+.need { background: color-mix(in srgb, var(--go) 100%, transparent); color: var(--go-ink) } .need b { font-size: 18px; line-height: 1.15 } .need span { font-size: 15px } .need b, .need span { overflow: hidden; text-overflow: ellipsis }
+.need.free { animation: pulse 1s infinite alternate }
+.win { display: flex; gap: 2px; height: 6px; margin-bottom: 3px } .win .a { background: var(--a); transition: width .7s } .win .b { background: var(--b); flex: 1 }
+@media (max-width: 900px) { .strap { grid-template-columns: auto auto 1fr 1.2fr } .need { display: none !important } }
+
+/* 0 Galli: chalk on a school slate in a wooden frame */
+.chalk { --bg: #26332f; --ink: #f5f2e6; --dim: #c3d3ca; --go: #ffe08a; --hot: #ff9d8c; --rule: #f5f2e655; --face: Chalkduster, "Segoe Print", "Comic Sans MS", cursive; --num: var(--face); --a: #8fe0d2; --b: #dcb6f5; --r: 4px }
+#board.chalk { font-size: 14px }
+.chalk [data-k=score] .frame, .chalk [data-k=card] { width: 320px; padding: 12px 16px; border: 9px solid #8a5a34; border-radius: 5px; background: radial-gradient(120% 90% at 30% 20%, #35463f, #202b27); box-shadow: inset 0 0 22px #0008, 0 8px 18px #0005; rotate: -1deg }
+.chalk h3 { font-size: 21px; font-weight: 400 } .chalk .big { font-size: 15px } .chalk .big span { font-size: 40px } .chalk .big em { margin: 0 7px }
+.chalk [data-k=event] b { rotate: -7deg; text-shadow: 3px 3px 0 #0006 } .chalk .over span { background: none; border-radius: 0; font-size: 17px; font-weight: 400 } .chalk .over .to { box-shadow: inset 0 -2px var(--rule) } .chalk .over .w { color: var(--hot) } .chalk .over .four, .chalk .over .six { color: var(--go); box-shadow: inset 0 0 0 2px var(--go); border-radius: 50% }
+.chalk .plate { border: 7px solid #8a5a34; font-size: 13px } .chalk .plate > b, .chalk .versus { font-size: 23px } .chalk .plate small { font-size: 13px } .chalk .plate u { font-size: 30px } .chalk .sum b { font-size: 44px } .chalk h4 { font-size: 17px; font-weight: 400 } .chalk [data-k=caption] { font-size: 14px } .chalk .do { font-size: 13px }
+.tally { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 10px } .tally i { width: 3px; height: 24px; background: var(--ink); border-radius: 2px; rotate: 5deg } .tally i:nth-child(5n) { rotate: -62deg; height: 34px; margin: -5px 14px 0 -21px }
+
+/* 1 Club: painted tin with number plates that flip */
+.tin { --bg: #17442f; --ink: #f6efd9; --dim: #bcd2bb; --go: #ffcf57; --face: "Avenir Next Condensed", "Arial Narrow", sans-serif; --r: 3px }
+.tin [data-k=score] .frame { width: 336px; padding: 12px 16px 14px; background: linear-gradient(#1c5138, #143c29); box-shadow: inset 0 0 0 3px #f6efd9, inset 0 0 0 7px #17442f, 0 8px 20px #0006; border-radius: 4px; padding: 18px 20px }
+.tin h3 { font-size: 24px; text-align: center } .tin .big { display: flex; align-items: center; gap: 8px; margin: 8px 0 } .tin .big em { font-size: 14px; color: var(--dim) } .tin .big span { display: flex; gap: 3px; font: 700 40px/1 var(--num) }
+.tin .big u { display: grid; place-items: center; width: 30px; height: 46px; padding-top: 5px; color: #15171a; background: linear-gradient(#fffbee 49%, #d7cfb4 49% 51%, #f1e9d2 51%); border-radius: 3px; box-shadow: 0 2px 3px #0007; animation: flip .5s ease-out calc(var(--i)*60ms) backwards }
+.tin .big span:last-child { font-size: 32px }
+/* 2 District: LED board */
+.led { --bg: #0b0c0e; --ink: #ffb020; --dim: #6fe39a; --go: #ff6a3d; --go-ink: #160800; --hot: #ff4030; --rule: #ffb02040; --r: 6px; --num: "DIN Alternate", "Avenir Next Condensed", sans-serif }
+.led [data-k=score] .frame { width: 336px; padding: 14px 18px; border-radius: 8px; border: 5px solid #23262b; background: radial-gradient(circle, #1b1d21 1.1px, transparent 1.4px) 0 0/5px 5px, #0b0c0e; text-shadow: 0 0 9px currentColor; box-shadow: 0 8px 22px #0007 }
+.led h3 { color: var(--dim); font-size: 21px } .led .big { font: 700 20px var(--num) } .led .big span { font-size: 50px; line-height: 1.05 } .led .big em { font-size: 15px; color: var(--dim); margin: 0 6px } .led [data-k=event] b { text-shadow: 0 0 34px currentColor }
+.board table, .sheet table { width: 100%; border-collapse: collapse } .board td { padding: 1px 0 } .board td + td { text-align: right; width: 48px } .board tr.on td:first-child::after { content: ' *' } .board .bowl td { border-top: 1px solid var(--rule); padding-top: 4px } .board .over { margin: 8px 0 }
+
+/* 3 State: regional television, bottle green and saffron */
+.state { --bg: #0c3a30; --dim: #b4d3c8; --go: #f59a2c; --hot: #ff6350 }
+/* 4 National: indigo with a tricolour edge and slanted plates */
+.national { --bg: #17174f; --dim: #b9bde8; --go: #ff9d2e }
+.national .strap { border-top: 3px solid; border-image: linear-gradient(90deg, #ff9d2e 33%, #fff 33% 66%, #2fa35a 66%) 1 } .national .total { clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); padding: 12px 30px 0 28px !important; margin: 0 -8px }
+.national .need { clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%); padding-left: 28px !important } .national .plate { clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); padding-right: 46px }
+/* 5 World: the full package */
+.world { --bg: #0a1036; --dim: #aebbf0; --go: #ff7a3c; --hot: #ff4d5e }
+.world .strap { height: 78px; background: linear-gradient(100deg, #0a1036 30%, #1b2fae 62%, #0a1036); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%) } .world .win { margin: 0 0 3px 14px }
+.world .team { padding: 0 26px 0 32px; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%) } .world .total { padding: 13px 34px 0 30px; margin: 0 -8px 0 -12px; clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%) } .world .need { padding: 0 26px 0 34px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%) }
+.world :is([data-k=card], .plate) { background: linear-gradient(140deg, #111b63f2, #0a1036f5 60%) } .world [data-k=card] { border-top: 5px solid var(--go); border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); padding-bottom: 18px } .world .plate { clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); padding-right: 54px }
+:is(.world, .national, .cosmic, .state) [data-k=event] div:not(.minor) { width: 100%; justify-content: center; background: linear-gradient(90deg, transparent, var(--go) 18% 82%, transparent); padding: 14px 0 2px; animation: band .4s cubic-bezier(.2,.9,.25,1); transform: skewY(-1.5deg) } :is(.world, .national, .cosmic, .state) [data-k=event] div:not(.minor) b { color: #0a0f2a; text-shadow: none } :is(.world, .national, .cosmic, .state) [data-k=event] .out { background: linear-gradient(90deg, transparent, var(--hot) 18% 82%, transparent) !important }
+/* 6 Orbital: flight instruments */
+.orbital { --bg: #03141f; --ink: #e9fbff; --dim: #8fc3d2; --go: #7fe9ff; --go-ink: #02202b; --rule: #7fe9ff55; --num: "DIN Alternate", "Avenir Next Condensed", sans-serif; --r: 14px }
+.orbital .strap { background: #03141fec; border: 1.5px solid #7fe9ff8c; border-radius: 40px; overflow: visible } .orbital .team { border-radius: 38px 0 0 38px; padding-left: 28px; background: none; color: var(--a) } .orbital .team.b { color: var(--b) } .orbital .strap .total { position: relative; background: none; color: var(--ink); width: 230px; padding: 0 0 0 24px; align-items: center } .orbital .total b { font-size: 42px }
+.orbital .orbit { position: absolute; width: 122px !important; left: -10px; top: 50%; translate: 0 -50%; margin: 0 !important } .orbit circle { fill: none; stroke: var(--go); stroke-width: 1.2; opacity: .7 } .orbit .sat { fill: var(--dim); stroke: var(--bg); opacity: 1 } .orbit .sat.w { fill: var(--hot) } .orbit .sat.four { fill: #fff } .orbit .sat.six { fill: #ffd34d } .orbital .total small { margin-left: auto; padding-right: 10px }
+.orbital .need { background: none; color: var(--go); border-left: 1px solid var(--rule) } .orbital :is([data-k=card], .plate) { background: #03141fdd; border: 1.5px solid #7fe9ff8c; border-radius: 16px }
+/* 7 Intergalactic: living glass */
+.cosmic { --bg: #1c0838; --ink: #f7ecff; --dim: #c9a9ee; --go: #7dffcf; --go-ink: #06261c; --hot: #ff5f9e; --rule: #c9a9ee50; --r: 26px 10px 26px 10px }
+.cosmic .strap { background: linear-gradient(100deg, #2c0f5c, #0d4a57 50%, #4a1260); background-size: 220% 100%; border-radius: 40px 14px 40px 14px; overflow: hidden; animation: drift 9s ease-in-out infinite alternate } .cosmic .strap .total { background: #f7ecff; border-radius: 0 34px 0 34px } .cosmic .team { padding-left: 28px } .cosmic .need { background: #7dffcf; border-radius: 34px 0 34px 0 }
+.cosmic :is([data-k=card], .plate) { background: linear-gradient(150deg, #34126cf0, #10333ff2) } .cosmic .plate { border-radius: 34px 10px 34px 10px } .cosmic [data-k=foe] i { color: var(--go); letter-spacing: 2px }
+
+/* Result */
+[data-k=result] { inset: 0; display: grid; place-items: center; padding: 20px 20px 84px; background: linear-gradient(#04070fa8 calc(100% - 110px), transparent calc(100% - 60px)); overflow: hidden }
+.sheet { width: min(940px, 100%); max-height: 100%; overflow: hidden; padding: 24px 28px 20px; background: var(--bg); border-radius: var(--r); animation: rise .5s cubic-bezier(.2,.9,.25,1) } .sheet > small { color: var(--dim); font-size: 17px } .sheet h2 { font-size: clamp(27px, 4vw, 40px); line-height: 1.1; margin: 2px 0 14px !important } .chalk .sheet h2 { font-weight: 400; font-size: 27px }
+/* Only the square-cornered sheets carry a colour bar; a bar bends badly round a curve. */
+:is(.state, .national, .world) .sheet { border-top: 7px solid var(--go); border-radius: 0 }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px } .sheet header { display: flex; align-items: baseline; gap: 10px; padding: 7px 12px 4px; color: #08101c; background: var(--a) } .sheet .b header { background: var(--b) } .sheet header b { flex: 1; font-size: 21px } .sheet header strong { font: 700 32px/1 var(--num) }
+.sheet td { white-space: nowrap; padding: 3px 4px 2px; border-bottom: 1px solid var(--rule) } .sheet td + td + td { text-align: right } .sheet .bowls td { border-bottom-style: dotted } .sheet .me td { color: var(--go) } .bowls { margin-top: 6px }
+.graph { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px } @media (max-height: 860px) { .graph { display: none !important } }
+.sheet ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px !important } .sheet li { border-top: 3px solid var(--rule); padding-top: 6px } .sheet li b { display: block; font-size: 20px } .sheet li :is(small, span) { color: var(--dim); font-size: 15px } .sheet li.me { border-color: var(--go) } .sheet li.me b { color: var(--go) } .pay { margin-top: 14px !important; font-size: 20px; font-weight: 700; color: var(--go) }
+
+@keyframes in-right { from { translate: 60px 0; opacity: 0 } } @keyframes rise { from { translate: 0 30px; opacity: 0 } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } } :is(.world, .national) .plate { animation-name: in-left } @keyframes in-left { from { translate: -70px 0; opacity: 0 } }
+@keyframes slam { from { scale: 1.9; opacity: 0 } } @keyframes band { from { scale: 0 1 } } @keyframes flip { from { transform: perspective(200px) rotateX(-90deg) } } @keyframes pulse { to { filter: brightness(1.35) } } @keyframes drift { to { background-position: 100% 0 } }
+@media (prefers-reduced-motion: reduce) { #board * { animation: none !important; transition: none !important } }
