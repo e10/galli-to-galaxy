@@ -99,7 +99,22 @@ Ride your own scooter, or borrow a car, plane, helicopter and more. Borrow someo
 
 ![A street in the city, with a paraglider and a scooter to ride](docs/screenshots/city.jpg)
 
+## Add it to your home screen
+
+Installed, the game opens like an app, fills the screen and plays without a connection.
+
+| Device | How to install |
+|---|---|
+| iPhone or iPad | In Safari, tap **Share**, then **Add to Home Screen**. You may have to tap **View More** to see it |
+| Android | In Chrome, open the menu, then tap **Add to Home screen** or **Install app** |
+| Computer | In Chrome or Edge, click the install icon in the address bar |
+
+Open the game once with a connection before you play offline. When there is a new version, it downloads while you play and appears the next time you start.
+
+To tell friends, press **Share** on the title screen, or after a match to include your score.
+
 ## Good to know
+- On iPhone and iPad, the installed game keeps its own career, separate from the one in Safari. Install it before you get far.
 
 - Your career is saved in your browser. Clearing the site's data erases it.
 - If the game feels slow, open the phone and change **Graphics**.

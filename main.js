@@ -6,8 +6,11 @@ import { Touch } from './touch/touch.js'
 import { Sound } from './audio.js'
 import { WORDS } from './render/instances.js'
 import { Board } from './board/board.js'
+import { keep, settle, share } from './app/app.js'
 
 const SAVE = 'galli-to-galaxy'
+// E_SHARE in game/cricket/live.blood.
+const SHARE = 12
 const link = { e: null, handle: 0n }
 
 // Blood's browser host opens the module itself. Watch that call so the view can use the same
@@ -88,14 +91,14 @@ function frame(now) {
   if (f[14] !== rev) { rev = f[14]; view.setStatic(buf.stat.read(e.game_static, Float32Array, WORDS * 12000).slice()) }
   view.draw(f, buf.inst.read(e.game_instances, Float32Array, WORDS * 2000), now)
   // The first picture prepares every material, so wait for a few more before showing the game.
-  if (drawn < 4 && ++drawn === 1) loading.step('Turning on the lights', .94); else if (drawn === 4) { drawn = 5; loading.done() }
+  if (drawn < 4 && ++drawn === 1) loading.step('Turning on the lights', .94); else if (drawn === 4) { drawn = 5; loading.done(); settle(); keep() }
   board.update(now, sheet)
   input.mode(f[15])
   touch.show(f[26], f[27])
   view.dialAt = input.touch ? [20 * zoom, innerHeight - 152 * zoom, 132 * zoom, 66] : [20, 20, 180, 90]
   sound.mute(f[28] > 0)
   sound.update(f[16], f[17], f[18], realm)
-  for (const c of buf.cues.read(e.game_cues, Uint32Array, 32)) sound.cue(c)
+  for (const c of buf.cues.read(e.game_cues, Uint32Array, 32).slice()) if (c === SHARE) share(JSON.parse(sheet(0) || 'null')); else sound.cue(c)
   if (f[19] !== saves) { if (saves >= 0) save(); saves = f[19] }
 }
 requestAnimationFrame(frame)

@@ -16,11 +16,29 @@
 <link rel="stylesheet" href="loading/loading.css">
 <link rel="stylesheet" href="board/board.css">
 <link rel="stylesheet" href="touch/touch.css">
+<link rel="stylesheet" href="app/app.css">
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Galli to Galaxy">
+<meta name="apple-mobile-web-app-title" content="Galli Galaxy">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="Roam the city, borrow a ride, and play cricket from a back lane to the last pitch in the universe.">
+<!-- The card that chat apps and social sites show for a link. They need full addresses. -->
+<link rel="canonical" href="https://e10.github.io/galli-to-galaxy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galli to Galaxy">
+<meta property="og:title" content="Galli to Galaxy: open-world cricket in your browser">
+<meta property="og:description" content="Roam the city, borrow a ride, and play cricket from a back lane to the last pitch in the universe.">
+<meta property="og:url" content="https://e10.github.io/galli-to-galaxy/">
+<meta property="og:image" content="https://e10.github.io/galli-to-galaxy/app/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A batter in an orange shirt faces the bowler in a walled back-lane ground, under the title Galli to Galaxy.">
+<meta name="twitter:card" content="summary_large_image">
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
 <!-- Fetch the big files at once rather than one after another. -->
 <link rel="preload" href="surface.wasm" as="fetch" type="application/wasm" crossorigin>
@@ -36,6 +54,7 @@
 </div>
 <div id="board" aria-live="off"></div>
 <div id="touch"></div>
+<p id="note" role="status" hidden></p>
 <p id="error" role="alert" hidden></p>
 <div id="loading" role="progressbar" aria-label="Loading Galli to Galaxy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
   <div class="stage" aria-hidden="true">

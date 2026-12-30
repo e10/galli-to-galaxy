@@ -56,13 +56,16 @@ export class Touch {
     // Pinching and dragging belong to the game, not to the page. Only the result sheet scrolls itself.
     addEventListener('gesturestart', e => e.preventDefault())
     addEventListener('touchmove', e => { if (!e.target.closest?.('.sheet')) e.preventDefault() }, { passive: false })
-    addEventListener('pointerup', e => { if (e.pointerType === 'touch') this.fullscreen() }, { once: true })
+    // Going full screen uses up the tap, so it waits for one that no menu needs, such as Share on the title.
+    const full = e => { if (e.pointerType === 'touch' && (this.turned || this.pad > PAD.none)) { removeEventListener('pointerup', full); this.fullscreen() } }
+    addEventListener('pointerup', full)
   }
   /** Phones that allow it play without the browser's bars, held sideways. iPhones do not allow it. */
   async fullscreen() {
-    if (Math.min(screen.width, screen.height) >= 600 || document.fullscreenElement) return
+    if (Math.min(screen.width, screen.height) >= 600) return
     try {
-      await document.documentElement.requestFullscreen({ navigationUI: 'hide' })
+      // An installed game already has the whole screen.
+      if (!document.fullscreenElement && !matchMedia('(display-mode: fullscreen)').matches) await document.documentElement.requestFullscreen({ navigationUI: 'hide' })
       await screen.orientation.lock('landscape')
     } catch { /* The game plays in the page as it is. */ }
   }

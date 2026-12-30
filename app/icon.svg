@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset=".55" stop-color="#3a2752"/><stop offset=".85" stop-color="#a34e52"/><stop offset="1" stop-color="#ee9a55"/></linearGradient>
+    <radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#f0584a"/><stop offset=".55" stop-color="#c8302a"/><stop offset="1" stop-color="#7a1620"/></radialGradient>
+    <clipPath id="front"><path d="M0 256h512v256H0z"/></clipPath>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h512v512H0z"/>
+  <g fill="#fff"><circle cx="112" cy="120" r="5"/><circle cx="400" cy="96" r="4" opacity=".8"/><circle cx="330" cy="62" r="3" opacity=".6"/><circle cx="74" cy="236" r="3" opacity=".6"/><circle cx="196" cy="74" r="3" opacity=".7"/></g>
+  <g transform="rotate(-20 256 256)">
+    <ellipse cx="256" cy="256" rx="186" ry="48" fill="none" stroke="#5fc9b4" stroke-width="20"/>
+    <circle cx="256" cy="256" r="112" fill="url(#ball)"/>
+    <g fill="none" stroke="#fff4e2" stroke-width="7"><path d="M238 146q40 110 0 220"/><path d="M274 146q40 110 0 220"/></g>
+    <path d="M256 146q40 110 0 220" fill="none" stroke="#fff4e2" stroke-width="22" stroke-dasharray="4 11"/>
+    <ellipse cx="256" cy="256" rx="186" ry="48" fill="none" stroke="#a9f5e0" stroke-width="20" clip-path="url(#front)"/>
+  </g>
+</svg>
